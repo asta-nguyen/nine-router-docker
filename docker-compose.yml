@@ -1,0 +1,19 @@
+version: "3.8"
+
+services:
+  9router:
+    image: nqdev/9router:latest
+    container_name: 9router
+    restart: unless-stopped
+    mem_limit: 1g
+    ports:
+      - "20128:20128"
+    environment:
+      - INITIAL_PASSWORD=${INITIAL_PASSWORD}
+      - BASE_URL=${BASE_URL}
+      - NEXT_PUBLIC_BASE_URL=${NEXT_PUBLIC_BASE_URL}
+    volumes:
+      - ./data-home:/app/data-home
+      - ./data:/app/data
+      - /etc/timezone:/etc/timezone:ro
+      - /etc/localtime:/etc/localtime:ro
