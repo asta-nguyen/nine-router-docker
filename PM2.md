@@ -72,7 +72,7 @@ Add this line to update every day at 3 AM:
 
 ## Notes
 
-- `DATA_DIR` is persisted to `/9router/data`
+- `DATA_DIR` is persisted to `/data`
 - `BASE_URL` and `NEXT_PUBLIC_BASE_URL` should match the URL you actually use
 - `start-9router.sh` loads `.env` before starting `9router`
 - If you run behind HTTPS reverse proxy, also set `AUTH_COOKIE_SECURE=true`
