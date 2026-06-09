@@ -1,6 +1,9 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
+APP_DIR="$(cd "$(dirname "$0")" && pwd)"
+cd "$APP_DIR"
+
 if [ -f .env ]; then
   set -a
   # shellcheck disable=SC1091
@@ -8,6 +11,9 @@ if [ -f .env ]; then
   set +a
 fi
 
-mkdir -p "${DATA_DIR:-/data}"
+DATA_DIR="${DATA_DIR:-$APP_DIR/data}"
+export DATA_DIR
 
-exec 9router
+mkdir -p "$DATA_DIR"
+
+exec 9router --tray --skip-update

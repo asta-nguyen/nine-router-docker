@@ -4,6 +4,7 @@ module.exports = {
       name: "9router",
       script: "./start-9router.sh",
       interpreter: "bash",
+      cwd: __dirname,
       autorestart: true,
       max_restarts: 10,
       restart_delay: 5000,

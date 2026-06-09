@@ -97,9 +97,8 @@ Install and run:
 
 ```bash
 npm install -g 9router pm2
-mkdir -p /9router/data
+mkdir -p ./data
 cp .env.example .env
-cd /9router
 pm2 start ecosystem.config.cjs
 pm2 save
 ```
@@ -109,5 +108,5 @@ See [PM2.md](/9router/PM2.md) for details.
 Auto-update example for PM2/global install:
 
 ```bash
-0 3 * * * npm install -g 9router@latest && pm2 restart 9router >> /9router/update.log 2>&1
+0 3 * * * cd /path/to/9router && npm install -g 9router@latest && pm2 restart 9router >> /path/to/9router/update.log 2>&1
 ```
