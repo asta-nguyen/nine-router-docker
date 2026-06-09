@@ -87,3 +87,21 @@ Or pin a specific version in `docker-compose.yml`:
 ```yaml
 image: nqdev/9router:0.3.69
 ```
+
+## PM2 Alternative
+
+If you prefer not to use Docker, this repo also includes a PM2 config for the
+global `9router` package.
+
+Install and run:
+
+```bash
+npm install -g 9router pm2
+mkdir -p /9router/data
+cp .env.example .env
+cd /9router
+pm2 start ecosystem.config.cjs
+pm2 save
+```
+
+See [PM2.md](/9router/PM2.md) for details.
