@@ -56,6 +56,20 @@ pm2 delete 9router
 pm2 startup
 ```
 
+## 5. Auto-update with cron
+
+Open crontab:
+
+```bash
+crontab -e
+```
+
+Add this line to update every day at 3 AM:
+
+```bash
+0 3 * * * npm install -g 9router@latest && pm2 restart 9router >> /9router/update.log 2>&1
+```
+
 ## Notes
 
 - `DATA_DIR` is persisted to `/9router/data`
